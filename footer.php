@@ -1,16 +1,15 @@
-        </div>
+</div> <!-- /div.content dari header.php -->
         <footer class="app-footer">
             <span>© <?= date('Y') ?> PT Wangsa Jatra Lestari (WAJATRI) — Mini CRM Packaging</span>
-            <span><i>Data simulasi untuk rancangan akademis</i></span>
         </footer>
-    </main>
-</div>
+    </main> <!-- /main.main dari header.php -->
+</div> <!-- /div.layout dari header.php -->
 
 <!-- Toast Notifikasi Melayang -->
 <div id="wjlToast" class="wjl-toast"></div>
 
 <script>
-// 1. Toast Helper & Copy-to-Clipboard
+// 1. Toast Helper & Copy-to-Clipboard (aman untuk http:// maupun https://)
 function showToast(msg) {
     const t = document.getElementById('wjlToast');
     t.textContent = msg;
@@ -22,7 +21,19 @@ function showToast(msg) {
 }
 
 function copyText(text, label = 'Teks') {
-    navigator.clipboard.writeText(text).then(() => showToast('📋 ' + label + ' tersalin: ' + text));
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast('📋 ' + label + ' tersalin: ' + text));
+    } else {
+        const tmp = document.createElement('textarea');
+        tmp.value = text;
+        tmp.style.position = 'fixed';
+        tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+        showToast('📋 ' + label + ' tersalin: ' + text);
+    }
 }
 
 // 2. Deteksi Nomor HP di Tabel
