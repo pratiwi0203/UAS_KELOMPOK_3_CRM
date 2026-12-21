@@ -1,5 +1,9 @@
 <?php
+<<<<<<< HEAD
 require 'config.php';
+=======
+require_once 'config.php';
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
 login_required();
 $title = 'Data Contacts';
 
@@ -58,18 +62,29 @@ require 'header.php';
 </div>
 
 <div class="panel">
+<<<<<<< HEAD
     <form method="get" class="bar" style="gap:10px;flex-wrap:wrap">
         <div style="display:flex;gap:8px;flex-wrap:wrap;flex:1">
             <input type="text" name="q" value="<?= e($search) ?>" placeholder="Cari kode, perusahaan, PIC, kota..."
                    style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:10px;min-width:240px">
             <select name="status" style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:10px">
+=======
+    <form method="get" class="bar filter-bar">
+        <div class="filter-group">
+            <input type="text" name="q" value="<?= e($search) ?>" placeholder="Cari kode, perusahaan, PIC, kota..." class="filter-input">
+            <select name="status" class="filter-select">
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
                 <option value="">Semua Status</option>
                 <option value="Prospect" <?= $statusFilter === 'Prospect' ? 'selected' : '' ?>>Prospect</option>
                 <option value="Customer" <?= $statusFilter === 'Customer' ? 'selected' : '' ?>>Customer</option>
             </select>
             <button class="btn" type="submit">Filter</button>
             <?php if ($search !== '' || $statusFilter !== ''): ?>
+<<<<<<< HEAD
                 <a href="contacts.php" class="btn" style="background:#64748b">Reset</a>
+=======
+                <a href="contacts.php" class="btn btn-secondary">Reset</a>
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
             <?php endif; ?>
         </div>
     </form>
@@ -93,11 +108,19 @@ require 'header.php';
                     <td><?= e($r['contact_person'] ?? '-') ?></td>
                     <td>
                         <?= e($r['phone'] ?? '-') ?><br>
+<<<<<<< HEAD
                         <small style="color:#64748b"><?= e($r['email'] ?? '') ?></small>
                     </td>
                     <td>
                         <?= e($r['city'] ?? '-') ?><br>
                         <small style="color:#64748b"><?= e($r['industry'] ?? '') ?></small>
+=======
+                        <small class="text-muted-sm"><?= e($r['email'] ?? '') ?></small>
+                    </td>
+                    <td>
+                        <?= e($r['city'] ?? '-') ?><br>
+                        <small class="text-muted-sm"><?= e($r['industry'] ?? '') ?></small>
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
                     </td>
                     <td>
                         <span class="badge <?= $r['lifecycle_status'] === 'Customer' ? 'Won' : 'Qualified' ?>">
@@ -107,7 +130,11 @@ require 'header.php';
                     <td><?= e($r['sales_name'] ?? '-') ?></td>
                     <td>
                         <a href="contact_form.php?id=<?= $r['contact_id'] ?>">Edit</a> |
+<<<<<<< HEAD
                         <a href="contacts.php?delete=<?= $r['contact_id'] ?>" onclick="return confirm('Hapus data contact ini?')" style="color:#dc2626">Hapus</a>
+=======
+                        <a href="contacts.php?delete=<?= $r['contact_id'] ?>" onclick="return confirm('Hapus data contact ini?')" class="text-danger">Hapus</a>
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
                     </td>
                 </tr>
             <?php endforeach; ?>
@@ -118,4 +145,8 @@ require 'header.php';
     </div>
 </div>
 
+<<<<<<< HEAD
 <?php require 'footer.php'; ?>
+=======
+<?php require 'footer.php'; ?>
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb

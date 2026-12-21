@@ -1,5 +1,9 @@
 <?php
+<<<<<<< HEAD
 require 'config.php';
+=======
+require_once 'config.php';
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
 login_required();
 $title = is_admin() ? t('dash_admin') : t('dash_sales');
 
@@ -10,8 +14,15 @@ $whereF = is_admin() ? "1=1" : "l.assigned_sales_id = $uid";
 
 // Filter Kalender Periode Interaktif
 $period = $_GET['period'] ?? 'this_month';
+<<<<<<< HEAD
 $startDate = $_GET['start'] ?? date('Y-m-01');
 $endDate   = $_GET['end']   ?? date('Y-m-t');
+=======
+$rawStart = $_GET['start'] ?? '';
+$rawEnd   = $_GET['end']   ?? '';
+$startDate = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawStart) ? $rawStart : date('Y-m-01');
+$endDate   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawEnd)   ? $rawEnd   : date('Y-m-t');
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
 
 switch ($period) {
     case 'last_month':
@@ -106,6 +117,7 @@ $maxVal = max(10, max($dayCounts));
 require 'header.php';
 ?>
 
+<<<<<<< HEAD
 <style>
 .cal-menu { width: 290px; padding: 12px; }
 .cal-opt {
@@ -118,6 +130,8 @@ require 'header.php';
 .rev-bar-fill { height: 100%; background: var(--emerald-600); border-radius: 99px; transition: width 0.4s ease; }
 </style>
 
+=======
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
 <div class="page-head">
     <div>
         <h1>▦ <?= e($title) ?></h1>
@@ -146,6 +160,7 @@ require 'header.php';
                 <span><?= e(t('all_time')) ?></span><span><?= $period === 'all' ? '✓' : '' ?></span>
             </a>
 
+<<<<<<< HEAD
             <hr style="border:0;border-top:1px solid var(--border-soft);margin:8px 0">
             <form method="get" style="font-size:12px">
                 <input type="hidden" name="period" value="custom">
@@ -155,6 +170,17 @@ require 'header.php';
                     <input type="date" name="end" value="<?= e($endDate) ?>" style="padding:6px;border:1px solid var(--border-color);border-radius:7px;background:var(--surface);color:var(--text-main);font-size:11px" required>
                 </div>
                 <button type="submit" class="btn" style="width:100%;justify-content:center;padding:7px"><?= e(t('apply')) ?></button>
+=======
+            <hr class="cal-divider">
+            <form method="get" class="cal-custom-form">
+                <input type="hidden" name="period" value="custom">
+                <div class="cal-custom-title"><?= e(t('custom_range')) ?></div>
+                <div class="cal-custom-grid">
+                    <input type="date" name="start" value="<?= e($startDate) ?>" class="cal-date-input" required>
+                    <input type="date" name="end" value="<?= e($endDate) ?>" class="cal-date-input" required>
+                </div>
+                <button type="submit" class="btn btn-block"><?= e(t('apply')) ?></button>
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
             </form>
         </div>
     </div>
@@ -195,9 +221,15 @@ require 'header.php';
     </div>
     <div class="stat-card stat-emerald">
         <div class="stat-icon">💰</div>
+<<<<<<< HEAD
         <div class="stat-info" style="width:100%">
             <small><?= e(t('sales_revenue')) ?></small>
             <strong style="font-size:18px;">Rp <?= number_format($salesRevenue, 0, ',', '.') ?></strong>
+=======
+        <div class="stat-info w-100">
+            <small><?= e(t('sales_revenue')) ?></small>
+            <strong class="stat-rev-amount">Rp <?= number_format($salesRevenue, 0, ',', '.') ?></strong>
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
             <span><?= $revPercent ?>% dari target Rp 100 Jt</span>
             <div class="rev-bar-bg">
                 <div class="rev-bar-fill" style="width:<?= $revPercent ?>%"></div>
@@ -225,8 +257,13 @@ require 'header.php';
             <div class="pipe-step <?= $cls ?>">
                 <div class="pipe-num"><?= $num ?></div>
                 <div>
+<<<<<<< HEAD
                     <small style="font-size:12px;color:var(--text-muted);font-weight:600;display:block"><?= $label ?></small>
                     <strong style="font-size:20px;color:var(--text-main)"><?= $stages[$label] ?? 0 ?></strong>
+=======
+                    <small class="pipe-label"><?= $label ?></small>
+                    <strong class="pipe-value"><?= $stages[$label] ?? 0 ?></strong>
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
                 </div>
             </div>
             <?php if ($idx < 4): ?><span class="pipe-arrow">›</span><?php endif; ?>
@@ -235,7 +272,11 @@ require 'header.php';
 </div>
 
 <div class="grid-2">
+<<<<<<< HEAD
     <div class="panel" style="margin-bottom:0">
+=======
+    <div class="panel mb-0">
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
         <div class="panel-head">
             <h3>📊 <?= e(t('fu_chart')) ?></h3>
             <a href="followups.php" class="link-more"><?= e(t('see_chart')) ?></a>
@@ -250,7 +291,11 @@ require 'header.php';
         $polyPoints = implode(' ', array_map(fn($p) => "{$p[0]},{$p[1]}", $pts));
         $areaPoints = "55,140 $polyPoints 355,140";
         ?>
+<<<<<<< HEAD
         <svg viewBox="0 0 400 170" style="width:100%;height:auto">
+=======
+        <svg viewBox="0 0 400 170" class="chart-svg">
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
             <defs>
                 <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stop-color="#2563eb" stop-opacity="0.28"/>
@@ -271,7 +316,11 @@ require 'header.php';
         </svg>
     </div>
 
+<<<<<<< HEAD
     <div class="panel" style="margin-bottom:0">
+=======
+    <div class="panel mb-0">
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
         <div class="panel-head">
             <h3>🗂 <?= e(t('recent_fu')) ?></h3>
             <a href="followups.php" class="link-more"><?= e(t('see_all')) ?></a>
@@ -303,29 +352,49 @@ require 'header.php';
 </div>
 
 <div class="grid-2">
+<<<<<<< HEAD
     <div class="panel" style="margin-bottom:0">
+=======
+    <div class="panel mb-0">
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
         <div class="panel-head">
             <h3>📈 <?= e(t('sales_perf')) ?></h3>
         </div>
         <div class="sales-list">
             <?php foreach ($salesStats as $sl): ?>
                 <div class="sales-item">
+<<<<<<< HEAD
                     <div class="sales-avatar" style="overflow:hidden">
                         <?php if (!empty($sl['avatar']) && file_exists(__DIR__ . '/' . $sl['avatar'])): ?>
                             <img src="<?= e($sl['avatar']) ?>" alt="PP" style="width:100%;height:100%;object-fit:cover">
+=======
+                    <div class="sales-avatar">
+                        <?php if (!empty($sl['avatar']) && file_exists(__DIR__ . '/' . $sl['avatar'])): ?>
+                            <img src="<?= e($sl['avatar']) ?>" alt="PP" class="sales-avatar-img">
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
                         <?php else: ?>
                             <?= strtoupper(substr($sl['full_name'], 0, 1)) ?>
                         <?php endif; ?>
                     </div>
                     <div>
+<<<<<<< HEAD
                         <strong style="display:block;font-size:14px;color:var(--text-main)"><?= e($sl['full_name']) ?></strong>
                         <span style="font-size:12px;font-weight:700;color:var(--blue-600);display:block"><?= (int)$sl['total_leads'] ?> Leads</span>
                         <small style="font-size:12px;font-weight:800;color:var(--emerald-600)">Rp <?= number_format($sl['total_omzet'], 0, ',', '.') ?></small>
+=======
+                        <strong class="sales-name-text"><?= e($sl['full_name']) ?></strong>
+                        <span class="sales-leads-text"><?= (int)$sl['total_leads'] ?> Leads</span>
+                        <small class="sales-omzet-text">Rp <?= number_format($sl['total_omzet'], 0, ',', '.') ?></small>
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
                     </div>
                 </div>
             <?php endforeach; ?>
             <?php if (!$salesStats): ?>
+<<<<<<< HEAD
                 <p style="font-size:13px;color:var(--text-muted)">Belum ada akun Sales aktif.</p>
+=======
+                <p class="text-muted-sm">Belum ada akun Sales aktif.</p>
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
             <?php endif; ?>
         </div>
     </div>
@@ -335,8 +404,16 @@ require 'header.php';
             <h4>💡 <?= e(t('welcome_title')) ?></h4>
             <p><?= e(t('welcome_desc')) ?></p>
         </div>
+<<<<<<< HEAD
         <div style="font-size:48px">📦</div>
     </div>
 </div>
 
 <?php require 'footer.php'; ?>
+=======
+        <div class="welcome-emoji">📦</div>
+    </div>
+</div>
+
+<?php require 'footer.php'; ?>
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb

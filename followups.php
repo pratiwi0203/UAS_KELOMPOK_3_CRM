@@ -1,5 +1,9 @@
 <?php
+<<<<<<< HEAD
 require 'config.php';
+=======
+require_once 'config.php';
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
 login_required();
 $title = 'Aktivitas Follow-ups';
 
@@ -43,17 +47,29 @@ require 'header.php';
                 <tr>
                     <td>
                         <b><?= date('d M Y', strtotime($r['activity_datetime'])) ?></b><br>
+<<<<<<< HEAD
                         <small style="color:#64748b"><?= date('H:i', strtotime($r['activity_datetime'])) ?> WIB</small>
                     </td>
                     <td>
                         <b><?= e($r['company_name']) ?></b><br>
                         <small style="color:#475569">[<?= e($r['lead_code']) ?>] <?= e($r['lead_title']) ?></small>
+=======
+                        <small class="text-muted-sm"><?= date('H:i', strtotime($r['activity_datetime'])) ?> WIB</small>
+                    </td>
+                    <td>
+                        <b><?= e($r['company_name']) ?></b><br>
+                        <small class="text-sub-sm">[<?= e($r['lead_code']) ?>] <?= e($r['lead_title']) ?></small>
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
                     </td>
                     <td><b><?= e($r['channel']) ?></b></td>
                     <td>
                         <?= e($r['activity_summary']) ?>
                         <?php if (!empty($r['next_action'])): ?>
+<<<<<<< HEAD
                             <br><small style="color:#2563eb">➡ Next: <?= e($r['next_action']) ?> (<?= $r['next_followup_at'] ? date('d M Y H:i', strtotime($r['next_followup_at'])) : '-' ?>)</small>
+=======
+                            <br><small class="text-next-action">➡ Next: <?= e($r['next_action']) ?> (<?= $r['next_followup_at'] ? date('d M Y H:i', strtotime($r['next_followup_at'])) : '-' ?>)</small>
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
                         <?php endif; ?>
                     </td>
                     <td><span class="badge <?= e($r['pipeline_status']) ?>"><?= e($r['pipeline_status']) ?></span></td>
@@ -67,4 +83,8 @@ require 'header.php';
     </div>
 </div>
 
+<<<<<<< HEAD
 <?php require 'footer.php'; ?>
+=======
+<?php require 'footer.php'; ?>
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb

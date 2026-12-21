@@ -169,4 +169,8 @@ function t(string $key): string {
         ],
     ];
     return $dict[$LANG][$key] ?? $key;
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
