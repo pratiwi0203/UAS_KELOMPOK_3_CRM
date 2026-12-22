@@ -47,13 +47,6 @@ function generate_code(PDO $pdo, string $table, string $col, string $prefix): st
     return $prefix . '-' . str_pad((string)($max + 1), 4, '0', STR_PAD_LEFT);
 }
 
-// Otomatis atur password admin menjadi admin1234 saat halaman dibuka
-$cekAdmin = $pdo->query("SELECT password_hash FROM users WHERE username = 'admin'")->fetchColumn();
-if ($cekAdmin !== false && !password_verify('admin1234', $cekAdmin)) {
-    $hashBaru = password_hash('admin1234', PASSWORD_DEFAULT);
-    $pdo->prepare("UPDATE users SET password_hash = ?, account_status = 'Aktif' WHERE username = 'admin'")->execute([$hashBaru]);
-}
-
 // Otomatis tambahkan kolom avatar pada tabel users jika belum ada
 $cekColAvatar = $pdo->query("SHOW COLUMNS FROM users LIKE 'avatar'")->fetch();
 if (!$cekColAvatar) {
@@ -169,8 +162,4 @@ function t(string $key): string {
         ],
     ];
     return $dict[$LANG][$key] ?? $key;
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> d448d315af394fc90cfbfd5cf12bfc0f26bec9fb
